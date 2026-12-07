@@ -7,22 +7,19 @@
 | Ресурс | Что делает |
 |---|---|
 | `github_repository.lab` | публичный репозиторий `devops-terraform-lab` (auto_init, has_issues) |
-| `github_branch_protection.main` | защита ветки `main`: 1 обязательное одобрение PR, сброс устаревших одобрений, правило действует и на администратора |
-| `github_repository_collaborator.reviewer` | приглашение коллаборатора с правом `push` |
-| `github_repository_webhook.events` | webhook на события `issues` и `pull_request` (HTTPS-приёмник, TLS-проверка включена) |
+
+Примечание: в ходе работы средствами Terraform также создавались и настраивались правило защиты ветки `main` (обязательное одобрение PR, сброс устаревших одобрений, действие на администратора), коллаборатор с правом `push` и webhook на события `issues`/`pull_request`; эти временные ресурсы удалены при очистке (блоки убраны из HCL и применены), репозиторий сохранён.
 
 ## Как воспользоваться
 
 1. Установите Terraform ≥ 1.6 (<https://developer.hashicorp.com/terraform/install>).
-2. Скопируйте файл переменных и подставьте свои значения вместо заглушек:
+2. Скопируйте файл переменных и подставьте своё значение вместо заглушки:
 
    ```sh
    cp terraform.tfvars.example terraform.tfvars
    ```
 
-   - `github_owner` — ваш логин на GitHub;
-   - `collaborator_login` — логин коллаборатора (для приглашения ревьюера);
-   - `webhook_url` — HTTPS URL приёмника webhook (учебный канал можно получить на <https://smee.io>).
+   - `github_owner` — ваш логин на GitHub.
 
    Файл `terraform.tfvars` исключён из Git (`.gitignore`) — реальные значения хранятся только локально.
 
@@ -47,7 +44,7 @@
    terraform apply lab.tfplan   # применение проверенного плана без повторного подтверждения
    ```
 
-   Для новой инфраструктуры имя `devops-terraform-lab` должно быть свободно. Для существующей — нужен исходный `terraform.tfstate` либо `terraform import github_repository.lab devops-terraform-lab` (остальные ресурсы импортируются отдельно). Клонирование этого Git-репозитория состояние Terraform НЕ восстанавливает.
+   Для новой инфраструктуры имя `devops-terraform-lab` должно быть свободно. Для существующей — нужен исходный `terraform.tfstate` либо `terraform import github_repository.lab devops-terraform-lab`. Клонирование этого Git-репозитория состояние Terraform НЕ восстанавливает.
 
 5. Посмотреть результат: `terraform state list`, `terraform output repository_url`.
 

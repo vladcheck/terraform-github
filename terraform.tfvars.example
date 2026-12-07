@@ -1,3 +1,1 @@
-github_owner       = "your-github-login"
-collaborator_login = "reviewer-github-login"
-webhook_url        = "https://example.com/webhook"
+github_owner = "your-github-login"
