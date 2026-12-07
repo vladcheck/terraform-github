@@ -26,7 +26,7 @@ resource "github_repository_collaborator" "reviewer" {
 
 resource "github_repository_webhook" "events" {
   repository = github_repository.lab.name
-  active     = false
+  active     = true
   events     = ["issues", "pull_request"]
 
   configuration {
